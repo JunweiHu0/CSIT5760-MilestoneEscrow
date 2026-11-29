@@ -1,0 +1,13 @@
+Compiled 6 Solidity files successfully (evm target: cancun).
+createJob (3 milestones, 0.6 ETH)  gas  248248  0xf703d0c4191f6456dced731d0c7027c7c8b0af8939126b1dcfdff8f726980866
+acceptJob                          gas   37552  0xad25e09ff46fe511467d7cf390648b12d87930d8cc4e1ec9d5993e6a58366b2e
+submitMilestone 0                  gas   78479  0x4cef1ce49d4353af19651bcfc8366ae4ac1d173406270c80f3d7cfba3afe96a2
+approveMilestone 0                 gas   88657  0xd0d3bdc5369cbdd2f135bbe52b423ca206e32ec9ee4d380204f6d0b89306e042
+submitMilestone 1                  gas   78491  0xf3d6981532b1db82fbbef1abe298ee454f7d8e7a9a30cc9005460896001abcdc
+disputeMilestone 1                 gas   37917  0x898bfce929331f8e372698504594889d7544c1735401c67e2d4552ae71ac4b0d
+resolveDispute 1 (refund)          gas   73844  0xb9ab486788da0e2036baff8e7f5e4e0ffd72123fb32eea4b4edfc702dee2ebbe
+submitMilestone 2                  gas   78491  0x02b0b5a91c548ca3b9c910937e5e3fc06dbb9fe2cd4a673e1868b6b81cce6f58
+claimAfterTimeout 2                gas   55709  0xf1132193cf8088d85c00e88e7a5c0950d0552a706a1a77749ad130c3913c9aea
+withdraw (freelancer, 0.4 ETH)     gas   32432  0x5786e13b7fb0f113d361c0e0277374e489ce4684585763c0e91f0030fab8063d
+withdraw (client, 0.2 ETH)         gas   32432  0xc77ca9c58325f1425d9791c247a98c084397b6f95f159a5bf4ab5e77101e1154
+Contract balance: 0 wei, total gas 842252

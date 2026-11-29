@@ -1,0 +1,7 @@
+> npx hardhat run deployment/demo.js --network sepolia
+
+createJob (2 milestones)           gas  924127  0xdc629c42ee8d78a3eba0a8362b4378f20cd68e2d4df012399b19e0fca6ca984c
+cancelJob 0                        gas  256656  0xae406da9771dd3a15adeba539d032be1ff5d07f61c64d252a1aef1f2121deb00
+withdraw                           gas   40586  0xe45cdb17fa4267b2d648a1bf3905b11d67695555df560db6feb24c30b5ccf198
+Job 0 status: 3 (3 = Cancelled)
+Contract balance: 0 wei

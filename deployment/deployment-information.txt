@@ -1,0 +1,48 @@
+CSIT5760 Final Project - deployment information
+================================================
+
+Network                     Ethereum Sepolia
+Chain ID                    11155111
+Contract                    MilestoneEscrow (the only contract deployed)
+Contract address            0x4dFA6177A947BC01721AFe30B56CA26a9eBE2e29
+Deployer address            0xfd6bD5D2AC0e98eF0Bf3e2A1869579AC39037a36
+Deployment transaction      0x7fb257565fc1ded29d13fa56c9a17f1143259bf302a7e93050190e15bde54095
+Block number                12237460
+Date and time               2026-11-29 14:54:12 UTC (22:54:12 HKT)
+Transaction status          1 (success)
+Gas used / fee              11,279,378 / 0.011279378 ETH (test ETH)
+
+Constructor argument        initialOwner = 0xfd6bD5D2AC0e98eF0Bf3e2A1869579AC39037a36
+ABI-encoded                 000000000000000000000000fd6bd5d2ac0e98ef0bf3e2a1869579ac39037a36
+
+Compiler version            Solidity 0.8.24
+Optimizer                   enabled, 200 runs
+EVM version                 cancun
+External library            OpenZeppelin Contracts 5.1.0 (Ownable, Pausable, ReentrancyGuard; inherited, not linked)
+Deployment tool             Hardhat 2.30.0 with ethers 6.17.0 (deployment/deploy.js)
+Verification tool           hardhat-verify 2.1.4 (deployment/verify.js)
+Wallet                      A dedicated test account. The script signs locally with a key kept in Hardhat's
+                            configuration variables, outside the project folder.
+
+Etherscan (verified source) https://sepolia.etherscan.io/address/0x4dFA6177A947BC01721AFe30B56CA26a9eBE2e29#code
+Deployment transaction      https://sepolia.etherscan.io/tx/0x7fb257565fc1ded29d13fa56c9a17f1143259bf302a7e93050190e15bde54095
+
+Interaction on Sepolia (deployment/demo.js; the deployer acts as client)
+------------------------------------------------------------------------
+createJob   block 12237466  0xdc629c42ee8d78a3eba0a8362b4378f20cd68e2d4df012399b19e0fca6ca984c
+            2 milestones, 0.0001 + 0.0002 ETH, review period 3 days
+cancelJob   block 12237467  0xae406da9771dd3a15adeba539d032be1ff5d07f61c64d252a1aef1f2121deb00
+            0.0003 ETH credited to the client
+withdraw    block 12237468  0xe45cdb17fa4267b2d648a1bf3905b11d67695555df560db6feb24c30b5ccf198
+            0.0003 ETH paid out; contract balance afterwards: 0 wei
+
+Files in this folder
+--------------------
+deploy.js                    deploys and writes sepolia.json
+verify.js                    publishes the source on Etherscan
+demo.js                      interaction script (local: complete job; Sepolia: create, cancel, withdraw)
+check-onchain.js             read-only comparison of the deployment with this project
+sepolia.json                 record written by deploy.js
+sepolia-demo.json            record written by demo.js
+deployment-output.txt, verification-output.txt, sepolia-demo-output.txt, onchain-check-output.txt
+                             console output of the four scripts

@@ -1,0 +1,20 @@
+{
+  "name": "milestone-escrow",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "coverage": "hardhat coverage",
+    "slither": "slither . --config-file slither.config.json",
+    "demo:local": "hardhat run deployment/demo.js",
+    "deploy:sepolia": "hardhat run deployment/deploy.js --network sepolia",
+    "verify:sepolia": "hardhat run deployment/verify.js --network sepolia"
+  },
+  "dependencies": { "@openzeppelin/contracts": "5.1.0" },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "6.1.2",
+    "hardhat": "2.30.0"
+  }
+}

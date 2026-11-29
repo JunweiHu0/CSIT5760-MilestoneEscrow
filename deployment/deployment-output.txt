@@ -1,0 +1,28 @@
+> npx hardhat run deployment/deploy.js --network sepolia
+
+Network   sepolia
+Deployer  0xfd6bD5D2AC0e98eF0Bf3e2A1869579AC39037a36 (0.028994550888973462 ETH)
+Sent      0x7fb257565fc1ded29d13fa56c9a17f1143259bf302a7e93050190e15bde54095
+{
+  "network": "sepolia",
+  "chainId": 11155111,
+  "contract": "MilestoneEscrow",
+  "address": "0x4dFA6177A947BC01721AFe30B56CA26a9eBE2e29",
+  "deployer": "0xfd6bD5D2AC0e98eF0Bf3e2A1869579AC39037a36",
+  "constructorArguments": [
+    "0xfd6bD5D2AC0e98eF0Bf3e2A1869579AC39037a36"
+  ],
+  "transactionHash": "0x7fb257565fc1ded29d13fa56c9a17f1143259bf302a7e93050190e15bde54095",
+  "blockNumber": 12237460,
+  "timestampUTC": "2026-11-29T14:54:12.000Z",
+  "gasUsed": "11279378",
+  "feeETH": "0.011279378",
+  "compiler": "0.8.24",
+  "optimizer": {
+    "enabled": true,
+    "runs": 200
+  },
+  "evmVersion": "cancun",
+  "tool": "Hardhat 2.30.0"
+}
+Saved deployment/sepolia.json

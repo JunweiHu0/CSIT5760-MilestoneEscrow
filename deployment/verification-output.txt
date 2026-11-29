@@ -1,0 +1,8 @@
+> npx hardhat run deployment/verify.js --network sepolia
+
+Successfully submitted source code for contract
+contracts/MilestoneEscrow.sol:MilestoneEscrow at 0x4dFA6177A947BC01721AFe30B56CA26a9eBE2e29
+for verification on the block explorer. Waiting for verification result...
+
+Successfully verified contract MilestoneEscrow on the block explorer.
+https://sepolia.etherscan.io/address/0x4dFA6177A947BC01721AFe30B56CA26a9eBE2e29#code

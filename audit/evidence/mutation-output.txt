@@ -1,0 +1,38 @@
+Baseline: unchanged contract passes
+
+M01  killed by T41  no client check
+M02  killed by T42  no freelancer check
+M03  killed by T37  no arbiter check
+M04  killed by T08  no exact-sum check
+M05  killed by T08  sum may be below value
+M06  killed by T09  zero amounts allowed
+M07  killed by T07  11 milestones allowed
+M08  killed by T13  deadline = now allowed
+M09  killed by T13  no upper deadline limit (F-02)
+M10  killed by T12  parties may be equal
+M11  killed by T20  cancel in any state
+M12  killed by T19  accept in any state
+M13  killed by T18  accept one second late
+M14  killed by T22  submit one second late
+M15  killed by T38  reclaim one second early
+M16  killed by T36  reclaim work under review
+M17  killed by T32  dispute one second late
+M18  killed by T28  claim one second early
+M19  killed by T23  no index check (F-01)
+M20  killed by T23  no milestone state check
+M21  killed by T23  empty hash allowed
+M22  killed by T24  arbiter decision inverted
+M23  killed by T24  settled amount not recorded
+M24  killed by T36  reclaim ignores settled part
+M25  killed by T36  credit overwritten, not added
+M26  killed by T54  job never completes
+M27  killed by T56  credit not cleared
+M28  killed by T60  no reentrancy guard
+M29  killed by T59  failed transfer ignored
+M30  killed by T49  anyone may pause
+M31  killed by T49  anyone may unpause
+M32  killed by T64  withdraw is pausable
+M33  killed by T63  createJob ignores pause
+M34  killed by T63  acceptJob ignores pause
+
+34 of 34 mutants killed

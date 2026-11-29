@@ -1,0 +1,28 @@
+Contract            0x4dFA6177A947BC01721AFe30B56CA26a9eBE2e29
+Runtime code        7013 bytes, identical to local build: true
+Creation input      identical to local build + constructor argument: true
+owner()             0xfd6bD5D2AC0e98eF0Bf3e2A1869579AC39037a36
+paused()            false
+jobCount()          1
+getJob(0).status    3 (3 = Cancelled)
+Contract balance    0 wei
+
+deployment
+  tx 0x7fb257565fc1ded29d13fa56c9a17f1143259bf302a7e93050190e15bde54095
+  block 12237460, status 1, gas used 11279378, fee 0.011279378 ETH
+  OwnershipTransferred(0x0000000000000000000000000000000000000000, 0xfd6bD5D2AC0e98eF0Bf3e2A1869579AC39037a36)
+
+createJob (2 milestones)
+  tx 0xdc629c42ee8d78a3eba0a8362b4378f20cd68e2d4df012399b19e0fca6ca984c
+  block 12237466, status 1, gas used 924127, fee 0.000046206362937778 ETH
+  JobCreated(0, 0xfd6bD5D2AC0e98eF0Bf3e2A1869579AC39037a36, 0x96bD4E88e1fb629ca77c7b9E0445e994e80b87e0, 0x7c97B0A0a810493bCc429eeAd532A8f37A9a950C, 300000000000000, 2, 1798556112, 259200)
+
+cancelJob 0
+  tx 0xae406da9771dd3a15adeba539d032be1ff5d07f61c64d252a1aef1f2121deb00
+  block 12237467, status 1, gas used 256656, fee 0.000012832803593184 ETH
+  JobCancelled(0, 300000000000000)
+
+withdraw
+  tx 0xe45cdb17fa4267b2d648a1bf3905b11d67695555df560db6feb24c30b5ccf198
+  block 12237468, status 1, gas used 40586, fee 0.000002029300568204 ETH
+  Withdrawn(0xfd6bD5D2AC0e98eF0Bf3e2A1869579AC39037a36, 300000000000000)

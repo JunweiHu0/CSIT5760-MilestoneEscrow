@@ -1,0 +1,12 @@
+Compiled 5 Solidity files successfully (evm target: cancun).
+
+
+  Proof of concept - contract before review
+      freelancer credited 101 wei; client reviewed only the 1 wei milestone
+    ✔ F-01: an approval meant for milestone 0 pays milestone 1, which the client never saw (700ms)
+      after 100 years the client still cannot recover the 100 wei
+    ✔ F-02: a far-future deadline makes an abandoned job unrecoverable for the client (41ms)
+
+
+  2 passing (744ms)
+

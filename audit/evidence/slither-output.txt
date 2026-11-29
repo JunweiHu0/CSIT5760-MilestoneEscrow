@@ -1,0 +1,31 @@
+$ slither . --config-file slither.config.json   (Slither 0.11.6, solc 0.8.24)
+'npx hardhat clean' running 
+'npx hardhat clean --global' running 
+'npx hardhat compile --force' running 
+INFO:Detectors:
+Detector: timestamp
+MilestoneEscrow.createJob(address,address,uint256[],uint256,uint256) (contracts/MilestoneEscrow.sol#136-174) uses timestamp for comparisons
+	Dangerous comparisons:
+	- deadline <= block.timestamp || deadline > block.timestamp + MAX_JOB_DURATION (contracts/MilestoneEscrow.sol#147)
+MilestoneEscrow.acceptJob(uint256) (contracts/MilestoneEscrow.sol#185-191) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp > job.deadline (contracts/MilestoneEscrow.sol#188)
+MilestoneEscrow.reclaimAfterDeadline(uint256) (contracts/MilestoneEscrow.sol#194-201) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp <= job.deadline (contracts/MilestoneEscrow.sol#198)
+MilestoneEscrow.submitMilestone(uint256,uint256,bytes32) (contracts/MilestoneEscrow.sol#212-220) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp > job.deadline (contracts/MilestoneEscrow.sol#215)
+MilestoneEscrow.disputeMilestone(uint256,uint256) (contracts/MilestoneEscrow.sol#230-235) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp > _reviewEnd(job,milestone) (contracts/MilestoneEscrow.sol#232)
+MilestoneEscrow.claimAfterTimeout(uint256,uint256) (contracts/MilestoneEscrow.sol#245-250) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp <= _reviewEnd(job,milestone) (contracts/MilestoneEscrow.sol#247)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+INFO:Detectors:
+Detector: low-level-calls
+Low level call in MilestoneEscrow.withdraw() (contracts/MilestoneEscrow.sol#257-264):
+	- (ok,None) = msg.sender.call{value: amount}() (contracts/MilestoneEscrow.sol#262)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+INFO:Slither:. analyzed (8 contracts with 102 detectors), 7 result(s) found

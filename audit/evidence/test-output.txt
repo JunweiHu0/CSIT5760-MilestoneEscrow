@@ -1,0 +1,89 @@
+
+
+  MilestoneEscrow
+    Deployment
+      ✔ T01 sets the owner, starts empty and publishes its limits (627ms)
+      ✔ T02 rejects the zero address as owner
+      ✔ T03 rejects plain ETH transfers
+      ✔ T04 reverts for unknown jobs in every function
+    createJob
+      ✔ T05 stores the job, locks the exact sum and emits JobCreated (45ms)
+      ✔ T06 accepts exactly 1 and exactly 10 milestones
+      ✔ T07 rejects 0 and 11 milestones
+      ✔ T08 rejects a payment 1 wei below or above the sum, and no payment
+      ✔ T09 rejects a zero milestone in any position
+      ✔ T10 rejects amounts whose sum overflows uint256
+      ✔ T11 rejects a zero freelancer or arbiter
+      ✔ T12 rejects any two equal parties
+      ✔ T13 deadline boundaries: now rejected, now+1 accepted, +365 days accepted, +1 s more rejected (F-02)
+      ✔ T14 rejects a deadline in the past, in milliseconds, or at the uint256 maximum (F-02)
+      ✔ T15 review period boundaries: 1 and 30 days accepted, one second outside rejected
+    cancelJob and acceptJob
+      ✔ T16 client cancels an unaccepted job and is credited in full
+      ✔ T17 freelancer accepts; the event records the arbiter that was agreed
+      ✔ T18 accept works in the deadline second and fails one second later; the client can then cancel
+      ✔ T19 a second accept fails
+      ✔ T20 a second cancel fails and credits nothing more
+    submitMilestone
+      ✔ T21 records hash and time and emits the end of the review period
+      ✔ T22 works in the deadline second, fails one second later
+      ✔ T23 rejects an empty hash, a second submission and a skipped milestone
+    approveMilestone and claimAfterTimeout
+      ✔ T24 approval credits the freelancer, advances the job and moves no ETH
+      ✔ T25 a second approval of the same milestone fails
+      ✔ T26 approval is still possible after the review period while unclaimed
+      ✔ T27 claim fails one second before the review end
+      ✔ T28 claim fails in the last review second
+      ✔ T29 claim succeeds one second after the review end and cannot be repeated
+      ✔ T30 a late approval cannot hit the next milestone (F-01)
+      ✔ T31 a late dispute cannot hit the next milestone (F-01)
+    Disputes
+      ✔ T32 dispute works one second before and in the last review second, fails one second later
+      ✔ T33 the arbiter can pay the freelancer
+      ✔ T34 the arbiter can refund the client; the job continues
+      ✔ T35 a second resolution and a second dispute fail
+      ✔ T36 a disputed milestone cannot be approved, claimed or reclaimed, however late
+      ✔ T37 an arbiter of another job has no power here
+    reclaimAfterDeadline
+      ✔ T38 fails in the deadline second and succeeds one second later
+      ✔ T39 returns only the unsettled remainder and cannot be repeated
+      ✔ T40 work submitted before the deadline is protected; the freelancer still gets paid
+    Roles: every restricted function, every wrong account
+      ✔ T41 cancelJob: only the client; the contract owner is rejected too
+      ✔ T42 acceptJob: only the freelancer; the contract owner is rejected too
+      ✔ T43 submitMilestone: only the freelancer; the contract owner is rejected too
+      ✔ T44 approveMilestone: only the client; the contract owner is rejected too
+      ✔ T45 disputeMilestone: only the client; the contract owner is rejected too
+      ✔ T46 resolveDispute: only the arbiter; the contract owner is rejected too
+      ✔ T47 claimAfterTimeout: only the freelancer; the contract owner is rejected too
+      ✔ T48 reclaimAfterDeadline: only the client; the contract owner is rejected too
+      ✔ T49 pause and unpause: only the owner
+    State machine: every function in every state
+      ✔ T50 state Funded: exactly the allowed functions succeed
+      ✔ T51 state Pending: exactly the allowed functions succeed
+      ✔ T52 state Submitted: exactly the allowed functions succeed
+      ✔ T53 state Disputed: exactly the allowed functions succeed
+      ✔ T54 state Completed: exactly the allowed functions succeed (43ms)
+      ✔ T55 state Cancelled: exactly the allowed functions succeed
+    withdraw
+      ✔ T56 pays the whole credit once; a second call fails
+      ✔ T57 accounts without credit, including the owner, get nothing
+      ✔ T58 one withdrawal collects credits from several jobs
+      ✔ T59 re-entrancy that bubbles up reverts the whole withdrawal; the credit is kept
+      ✔ T60 re-entrancy that swallows the error still receives its own credit only
+      ✔ T61 a receiver that rejects ETH blocks only itself
+      ✔ T62 forced ETH cannot be withdrawn and does not disturb accounting
+    Pause
+      ✔ T63 stops createJob and acceptJob, and unpause restores them
+      ✔ T64 every step of a running job and withdraw still work while paused
+      ✔ T65 cancel and reclaim still work while paused
+    Whole life cycle and accounting
+      ✔ T66 ten milestones complete in order; the last one closes the job
+      ✔ T67 two jobs with the same parties do not affect each other
+        1500 calls: 650 accepted, 850 rejected, invariant held after each
+        accepted: {"createJob":210,"acceptJob":100,"submitMilestone":102,"claimAfterTimeout":26,"disputeMilestone":32,"resolveDispute":31,"withdraw":60,"approveMilestone":22,"cancelJob":63,"reclaimAfterDeadline":4}
+      ✔ T68 invariant: 10 random runs of 150 calls; balance = escrowed + credited, each milestone settled once (75524ms)
+
+
+  68 passing (1m)
+
