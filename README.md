@@ -18,6 +18,7 @@ credited first and collected with `withdraw()`.
 | Verified source | https://sepolia.etherscan.io/address/0x4dFA6177A947BC01721AFe30B56CA26a9eBE2e29#code |
 | Deployment transaction | https://sepolia.etherscan.io/tx/0x7fb257565fc1ded29d13fa56c9a17f1143259bf302a7e93050190e15bde54095 |
 | Block / time | 12237460 / 2026-11-29 14:54:12 UTC |
+| Repository | https://github.com/JunweiHu0/CSIT5760-MilestoneEscrow |
 | Settings | Solidity 0.8.24, optimizer 200 runs, EVM `cancun` |
 
 Full details: `deployment/deployment-information.txt`.
