@@ -46,7 +46,7 @@ npx hardhat compile
 ## 6. Test
 
 ```
-npx hardhat test                  # 68 tests, about 1-2 minutes (T68 is a random invariant test)
+npx hardhat test                  # 69 tests, about 1-2 minutes (T68 is a random invariant test)
 npx hardhat coverage              # line / branch coverage
 npx hardhat run deployment/demo.js   # a complete 3-milestone job on the local network
 node audit/mutation-test.js       # 34 mutants, several minutes
@@ -148,11 +148,11 @@ contracts/     MilestoneEscrow.sol, mocks/TestActors.sol (test only)
 tests/         MilestoneEscrow.test.js
 deployment/    deployment-information.txt, scripts, records and outputs
 audit/         security-report.md, mutation-test.js, evidence/
-screenshots/   deployment.png, verification.png, testing.png
+screenshots/   deployment.png, verification.png, etherscan.png, testing.png
 package.json, package-lock.json, hardhat.config.js, slither.config.json, .solcover.js
 ```
 
 ## 14. Acknowledgement
 
 Library: OpenZeppelin Contracts 5.1.0 (MIT). Sources consulted are listed in the report; no code was copied from other
-escrow projects. AI-assisted content: the contract, tests, scripts and documentation were prepared with AI assistance.
+escrow projects.

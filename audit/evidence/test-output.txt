@@ -2,12 +2,12 @@
 
   MilestoneEscrow
     Deployment
-      ✔ T01 sets the owner, starts empty and publishes its limits (627ms)
+      ✔ T01 sets the owner, starts empty and publishes its limits (729ms)
       ✔ T02 rejects the zero address as owner
       ✔ T03 rejects plain ETH transfers
-      ✔ T04 reverts for unknown jobs in every function
+      ✔ T04 reverts for unknown jobs in every function (41ms)
     createJob
-      ✔ T05 stores the job, locks the exact sum and emits JobCreated (45ms)
+      ✔ T05 stores the job, locks the exact sum and emits JobCreated (141ms)
       ✔ T06 accepts exactly 1 and exactly 10 milestones
       ✔ T07 rejects 0 and 11 milestones
       ✔ T08 rejects a payment 1 wei below or above the sum, and no payment
@@ -51,7 +51,7 @@
     Roles: every restricted function, every wrong account
       ✔ T41 cancelJob: only the client; the contract owner is rejected too
       ✔ T42 acceptJob: only the freelancer; the contract owner is rejected too
-      ✔ T43 submitMilestone: only the freelancer; the contract owner is rejected too
+      ✔ T43 submitMilestone: only the freelancer; the contract owner is rejected too (42ms)
       ✔ T44 approveMilestone: only the client; the contract owner is rejected too
       ✔ T45 disputeMilestone: only the client; the contract owner is rejected too
       ✔ T46 resolveDispute: only the arbiter; the contract owner is rejected too
@@ -61,9 +61,9 @@
     State machine: every function in every state
       ✔ T50 state Funded: exactly the allowed functions succeed
       ✔ T51 state Pending: exactly the allowed functions succeed
-      ✔ T52 state Submitted: exactly the allowed functions succeed
-      ✔ T53 state Disputed: exactly the allowed functions succeed
-      ✔ T54 state Completed: exactly the allowed functions succeed (43ms)
+      ✔ T52 state Submitted: exactly the allowed functions succeed (38ms)
+      ✔ T53 state Disputed: exactly the allowed functions succeed (44ms)
+      ✔ T54 state Completed: exactly the allowed functions succeed (42ms)
       ✔ T55 state Cancelled: exactly the allowed functions succeed
     withdraw
       ✔ T56 pays the whole credit once; a second call fails
@@ -82,8 +82,10 @@
       ✔ T67 two jobs with the same parties do not affect each other
         1500 calls: 650 accepted, 850 rejected, invariant held after each
         accepted: {"createJob":210,"acceptJob":100,"submitMilestone":102,"claimAfterTimeout":26,"disputeMilestone":32,"resolveDispute":31,"withdraw":60,"approveMilestone":22,"cancelJob":63,"reclaimAfterDeadline":4}
-      ✔ T68 invariant: 10 random runs of 150 calls; balance = escrowed + credited, each milestone settled once (75524ms)
+      ✔ T68 invariant: 10 random runs of 150 calls; balance = escrowed + credited, each milestone settled once (80018ms)
+    Ownership changes
+      ✔ T69 only the owner can transfer or renounce; pause follows the owner; renouncing while paused leaves funds reachable (62ms)
 
 
-  68 passing (1m)
+  69 passing (1m)
 

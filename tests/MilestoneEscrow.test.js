@@ -723,4 +723,27 @@ describe("MilestoneEscrow", () => {
       console.log(`        accepted: ${JSON.stringify(accepted)}`);
     });
   });
+
+  describe("Ownership changes", () => {
+    it("T69 only the owner can transfer or renounce; pause follows the owner; renouncing while paused leaves funds reachable", async () => {
+      const f = await loadFixture(active);
+      const e = f.escrow;
+      await err(f, e.connect(f.stranger).transferOwnership(f.stranger), "OwnableUnauthorizedAccount");
+      await err(f, e.connect(f.stranger).renounceOwnership(), "OwnableUnauthorizedAccount");
+      await err(f, e.transferOwnership(ethers.ZeroAddress), "OwnableInvalidOwner");
+      await expect(e.transferOwnership(f.stranger)).to.emit(e, "OwnershipTransferred").withArgs(f.owner.address, f.stranger.address);
+      await err(f, e.pause(), "OwnableUnauthorizedAccount");
+      await e.connect(f.stranger).pause();
+      await e.connect(f.stranger).renounceOwnership();
+      expect(await e.owner()).to.equal(ethers.ZeroAddress);
+      await err(f, e.connect(f.stranger).unpause(), "OwnableUnauthorizedAccount");
+      await err(f, create(f), "EnforcedPause"); // no new job can ever start (F-07)
+      await e.connect(f.freelancer).submitMilestone(f.id, 0, HASH);
+      await e.connect(f.client).approveMilestone(f.id, 0);
+      await expect(e.connect(f.freelancer).withdraw()).to.changeEtherBalance(f.freelancer, AMOUNTS[0]);
+      await time.increaseTo(f.deadline + 1);
+      await e.connect(f.client).reclaimAfterDeadline(f.id);
+      await expect(e.connect(f.client).withdraw()).to.changeEtherBalance(f.client, TOTAL - AMOUNTS[0]);
+    });
+  });
 });

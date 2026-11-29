@@ -27,34 +27,34 @@ Network Info
 
   MilestoneEscrow
     Deployment
-      ✔ T01 sets the owner, starts empty and publishes its limits (73ms)
+      ✔ T01 sets the owner, starts empty and publishes its limits (72ms)
       ✔ T02 rejects the zero address as owner
       ✔ T03 rejects plain ETH transfers
-      ✔ T04 reverts for unknown jobs in every function (43ms)
+      ✔ T04 reverts for unknown jobs in every function (42ms)
     createJob
-      ✔ T05 stores the job, locks the exact sum and emits JobCreated (72ms)
-      ✔ T06 accepts exactly 1 and exactly 10 milestones (47ms)
+      ✔ T05 stores the job, locks the exact sum and emits JobCreated (66ms)
+      ✔ T06 accepts exactly 1 and exactly 10 milestones
       ✔ T07 rejects 0 and 11 milestones
-      ✔ T08 rejects a payment 1 wei below or above the sum, and no payment (39ms)
+      ✔ T08 rejects a payment 1 wei below or above the sum, and no payment
       ✔ T09 rejects a zero milestone in any position
       ✔ T10 rejects amounts whose sum overflows uint256
       ✔ T11 rejects a zero freelancer or arbiter
       ✔ T12 rejects any two equal parties
-      ✔ T13 deadline boundaries: now rejected, now+1 accepted, +365 days accepted, +1 s more rejected (F-02) (43ms)
+      ✔ T13 deadline boundaries: now rejected, now+1 accepted, +365 days accepted, +1 s more rejected (F-02) (38ms)
       ✔ T14 rejects a deadline in the past, in milliseconds, or at the uint256 maximum (F-02)
-      ✔ T15 review period boundaries: 1 and 30 days accepted, one second outside rejected (56ms)
+      ✔ T15 review period boundaries: 1 and 30 days accepted, one second outside rejected (38ms)
     cancelJob and acceptJob
-      ✔ T16 client cancels an unaccepted job and is credited in full (48ms)
+      ✔ T16 client cancels an unaccepted job and is credited in full
       ✔ T17 freelancer accepts; the event records the arbiter that was agreed
       ✔ T18 accept works in the deadline second and fails one second later; the client can then cancel
-      ✔ T19 a second accept fails (41ms)
-      ✔ T20 a second cancel fails and credits nothing more (48ms)
+      ✔ T19 a second accept fails
+      ✔ T20 a second cancel fails and credits nothing more
     submitMilestone
       ✔ T21 records hash and time and emits the end of the review period
       ✔ T22 works in the deadline second, fails one second later
       ✔ T23 rejects an empty hash, a second submission and a skipped milestone
     approveMilestone and claimAfterTimeout
-      ✔ T24 approval credits the freelancer, advances the job and moves no ETH (81ms)
+      ✔ T24 approval credits the freelancer, advances the job and moves no ETH (47ms)
       ✔ T25 a second approval of the same milestone fails
       ✔ T26 approval is still possible after the review period while unclaimed
       ✔ T27 claim fails one second before the review end
@@ -64,53 +64,55 @@ Network Info
       ✔ T31 a late dispute cannot hit the next milestone (F-01)
     Disputes
       ✔ T32 dispute works one second before and in the last review second, fails one second later
-      ✔ T33 the arbiter can pay the freelancer (87ms)
+      ✔ T33 the arbiter can pay the freelancer (52ms)
       ✔ T34 the arbiter can refund the client; the job continues
       ✔ T35 a second resolution and a second dispute fail
       ✔ T36 a disputed milestone cannot be approved, claimed or reclaimed, however late
       ✔ T37 an arbiter of another job has no power here
     reclaimAfterDeadline
       ✔ T38 fails in the deadline second and succeeds one second later
-      ✔ T39 returns only the unsettled remainder and cannot be repeated (47ms)
+      ✔ T39 returns only the unsettled remainder and cannot be repeated (53ms)
       ✔ T40 work submitted before the deadline is protected; the freelancer still gets paid
     Roles: every restricted function, every wrong account
       ✔ T41 cancelJob: only the client; the contract owner is rejected too
       ✔ T42 acceptJob: only the freelancer; the contract owner is rejected too
-      ✔ T43 submitMilestone: only the freelancer; the contract owner is rejected too (45ms)
-      ✔ T44 approveMilestone: only the client; the contract owner is rejected too (49ms)
+      ✔ T43 submitMilestone: only the freelancer; the contract owner is rejected too (47ms)
+      ✔ T44 approveMilestone: only the client; the contract owner is rejected too (48ms)
       ✔ T45 disputeMilestone: only the client; the contract owner is rejected too
-      ✔ T46 resolveDispute: only the arbiter; the contract owner is rejected too (50ms)
+      ✔ T46 resolveDispute: only the arbiter; the contract owner is rejected too (49ms)
       ✔ T47 claimAfterTimeout: only the freelancer; the contract owner is rejected too
       ✔ T48 reclaimAfterDeadline: only the client; the contract owner is rejected too
       ✔ T49 pause and unpause: only the owner
     State machine: every function in every state
-      ✔ T50 state Funded: exactly the allowed functions succeed
-      ✔ T51 state Pending: exactly the allowed functions succeed (61ms)
-      ✔ T52 state Submitted: exactly the allowed functions succeed (66ms)
-      ✔ T53 state Disputed: exactly the allowed functions succeed (67ms)
-      ✔ T54 state Completed: exactly the allowed functions succeed (82ms)
-      ✔ T55 state Cancelled: exactly the allowed functions succeed (59ms)
+      ✔ T50 state Funded: exactly the allowed functions succeed (40ms)
+      ✔ T51 state Pending: exactly the allowed functions succeed (66ms)
+      ✔ T52 state Submitted: exactly the allowed functions succeed (74ms)
+      ✔ T53 state Disputed: exactly the allowed functions succeed (81ms)
+      ✔ T54 state Completed: exactly the allowed functions succeed (101ms)
+      ✔ T55 state Cancelled: exactly the allowed functions succeed (70ms)
     withdraw
       ✔ T56 pays the whole credit once; a second call fails
       ✔ T57 accounts without credit, including the owner, get nothing
-      ✔ T58 one withdrawal collects credits from several jobs (40ms)
+      ✔ T58 one withdrawal collects credits from several jobs
       ✔ T59 re-entrancy that bubbles up reverts the whole withdrawal; the credit is kept (38ms)
-      ✔ T60 re-entrancy that swallows the error still receives its own credit only (41ms)
-      ✔ T61 a receiver that rejects ETH blocks only itself (45ms)
-      ✔ T62 forced ETH cannot be withdrawn and does not disturb accounting
+      ✔ T60 re-entrancy that swallows the error still receives its own credit only (43ms)
+      ✔ T61 a receiver that rejects ETH blocks only itself (59ms)
+      ✔ T62 forced ETH cannot be withdrawn and does not disturb accounting (48ms)
     Pause
-      ✔ T63 stops createJob and acceptJob, and unpause restores them (43ms)
-      ✔ T64 every step of a running job and withdraw still work while paused (59ms)
+      ✔ T63 stops createJob and acceptJob, and unpause restores them (52ms)
+      ✔ T64 every step of a running job and withdraw still work while paused (64ms)
       ✔ T65 cancel and reclaim still work while paused
     Whole life cycle and accounting
-      ✔ T66 ten milestones complete in order; the last one closes the job (102ms)
-      ✔ T67 two jobs with the same parties do not affect each other (49ms)
+      ✔ T66 ten milestones complete in order; the last one closes the job (122ms)
+      ✔ T67 two jobs with the same parties do not affect each other (59ms)
         1500 calls: 650 accepted, 850 rejected, invariant held after each
         accepted: {"createJob":210,"acceptJob":100,"submitMilestone":102,"claimAfterTimeout":26,"disputeMilestone":32,"resolveDispute":31,"withdraw":60,"approveMilestone":22,"cancelJob":63,"reclaimAfterDeadline":4}
-      ✔ T68 invariant: 10 random runs of 150 calls; balance = escrowed + credited, each milestone settled once (172922ms)
+      ✔ T68 invariant: 10 random runs of 150 calls; balance = escrowed + credited, each milestone settled once (184338ms)
+    Ownership changes
+      ✔ T69 only the owner can transfer or renounce; pause follows the owner; renouncing while paused leaves funds reachable (75ms)
 
 
-  68 passing (3m)
+  69 passing (3m)
 
 ----------------------|----------|----------|----------|----------|----------------|
 File                  |  % Stmts | % Branch |  % Funcs |  % Lines |Uncovered Lines |

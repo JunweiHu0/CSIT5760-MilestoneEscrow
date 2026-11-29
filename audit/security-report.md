@@ -14,7 +14,7 @@ CSIT5760 Final Project – review date 29 November 2026
 | Activity | Tool and version | Command | Evidence |
 |---|---|---|---|
 | Static analysis | Slither 0.11.6, solc 0.8.24 | `slither . --config-file slither.config.json` | `evidence/slither-output.txt` |
-| Unit, role, state and random tests | Hardhat 2.30.0 | `npx hardhat test` | `evidence/test-output.txt` (68 passing) |
+| Unit, role, state and random tests | Hardhat 2.30.0 | `npx hardhat test` | `evidence/test-output.txt` (69 passing) |
 | Coverage | solidity-coverage 0.8.17 | `npx hardhat coverage` | `evidence/coverage-output.txt` (100 % statements, branches, functions, lines) |
 | Mutation testing | own script | `node audit/mutation-test.js` | `evidence/mutation-output.txt` (34 of 34 killed) |
 | Proof of concept for fixed findings | Hardhat, on the pre-review contract | see `evidence/poc-before-fix.js` | `evidence/poc-before-fix-output.txt` |
@@ -90,7 +90,7 @@ a deadline that leaves room for the review periods.
 
 ### F-07 Ownership can be renounced while paused (Info, accepted)
 
-No new jobs could then be created or accepted. Running jobs, refunds and withdrawals do not depend on the pause (T64, T65).
+No new jobs could then be created or accepted. Running jobs, refunds and withdrawals do not depend on the pause (T64, T65, T69).
 
 ## 4. Interpretation of the tool results
 
@@ -121,6 +121,6 @@ No new jobs could then be created or accepted. Running jobs, refunds and withdra
 
 ## 6. Retest
 
-After the fixes, all 68 tests pass, coverage is 100 %, 34 of 34 mutants are killed, and Slither reports only F-03 and F-04.
+After the fixes, all 69 tests pass, coverage is 100 %, 34 of 34 mutants are killed, and Slither reports only F-03 and F-04.
 The deployed runtime code is byte-identical to the build that was tested (`deployment/onchain-check-output.txt`).
 Remaining risks: F-05, F-06, F-07 and the limitations listed in the README.
